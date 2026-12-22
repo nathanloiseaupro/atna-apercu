@@ -24,7 +24,11 @@
         c.classList.toggle('cache', !garde);
       });
       // Filtrée, la mosaïque perd son motif : on passe en deux colonnes égales
-      document.querySelectorAll('.grille-projets').forEach(function (g) { g.classList.toggle('filtree', b.dataset.filtre !== 'tous'); });
+      document.querySelectorAll('.grille-projets').forEach(function (g) { g.classList.toggle('filtree', b.dataset.filtre !== 'tous');
+        var vues = g.querySelectorAll('.carte:not(.cache)'), impair = vues.length % 2 === 1 && (b.dataset.filtre !== 'tous' || g.classList.contains('reguliere'));
+        g.querySelectorAll('.pleine').forEach(function (c) { c.classList.remove('pleine'); });
+        if (impair) vues[0].classList.add('pleine');
+      });
     });
   });
 

@@ -160,6 +160,10 @@ p a, .lien { border-bottom: 1px solid var(--cuivre); padding-bottom: 2px; }
 /* Grille régulière (page Projets, zones) et mosaïque filtrée : deux colonnes égales, jamais de trou */
 .grille-projets.reguliere, .grille-projets.filtree { grid-auto-rows: 480px; }
 .reguliere .carte, .filtree .carte { grid-column: span 6; grid-row: span 1; }
+/* Nombre impair de projets affichés : le premier prend toute la largeur, aucune case vide */
+.grille-projets .carte.pleine { grid-column: 1 / -1; grid-row: span 1; height: 640px; }
+.grille-projets:has(.pleine) { grid-auto-rows: auto; }
+.grille-projets:has(.pleine) .carte:not(.pleine) { height: 480px; }
 /* Références livrées (page Agence) : petites vignettes, en retrait de la vitrine */
 .references { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 56px; }
 .references a { display: block; color: var(--encre); text-decoration: none; }
@@ -252,6 +256,7 @@ p a, .lien { border-bottom: 1px solid var(--cuivre); padding-bottom: 2px; }
 .offre { border: 1px solid var(--filet); background: var(--ivoire); display: flex; flex-direction: column; overflow: hidden; }
 .offre img { width: 100%; height: 340px; flex: none; object-fit: cover; display: block; }
 .offre .corps { padding: 28px; }
+.offre source { display: none; }
 /* Nombre impair de maisons : la première occupe toute la largeur, image à côté du texte */
 @media (min-width: 901px) {
   .offre:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 0.8fr; }
@@ -384,6 +389,7 @@ footer .bas .reseau:hover { color: var(--cuivre); }
   .etapes p { font-size: 14px; }
   .grille-projets, .grille-projets.reguliere, .grille-projets.filtree { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .carte .vue { flex: none; height: 260px; }
+  .grille-projets .carte, .grille-projets .carte.pleine, .grille-projets:has(.pleine) .carte:not(.pleine) { height: auto; }
   .grande-vue { height: 300px; }
   .bandeau.simple.projet { padding-top: 120px; }
   .carte { grid-column: auto !important; grid-row: auto !important; }
